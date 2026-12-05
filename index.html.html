@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divyanshi · The Margins</title>
+<meta name="description" content="Divyanshi writes The Margins, a weekly newsletter on the ideas people skip over.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#2340e8; --purple:#7c3aed; --lilac:#f5f0ff; --ink:#111; --muted:#6b6b76; --line:#e6e6ec;
+          --display:'Montserrat','Arial Black',Arial,sans-serif; --body:Arial,Helvetica,sans-serif; }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);line-height:1.55;overflow-wrap:break-word}
+  a{color:inherit;text-decoration:none}
+  .col{max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .nav{border-bottom:1px solid var(--line)}
+  .nav .col{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+  .logo{font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:-.4px;color:var(--blue);text-transform:uppercase;white-space:nowrap}
+  .tabs{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700}
+  .tabs .on{border-bottom:2px solid var(--purple);padding-bottom:2px}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 18px;transition:background .15s}
+  .btn:hover{background:var(--purple)}
+
+  /* profile */
+  .profile{text-align:center;padding:44px 0 30px}
+  .avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff;box-shadow:0 0 0 2px var(--purple)}
+  .profile h1{margin:16px 0 4px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.5px}
+  .bio{margin:0 auto 16px;max-width:52ch;color:#444;font-size:15px}
+  .social{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+  .social a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:#333}
+  .social a:hover{border-color:var(--purple);color:var(--purple)}
+  hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+  /* post list */
+  .post{display:block;padding:24px 0;border-bottom:1px solid var(--line)}
+  .post h2{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:clamp(19px,5vw,23px);line-height:1.25;letter-spacing:-.3px}
+  .post:hover h2{color:var(--purple)}
+  .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .post p{margin:0;font-size:15px;color:#444}
+  .more{text-align:center;padding:30px 0 10px}
+  .more button{font:inherit;font-weight:700;font-size:14px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 26px;cursor:pointer}
+  .more button:hover{border-color:var(--purple);color:var(--purple)}
+  .empty{padding:40px 0;text-align:center;color:var(--muted)}
+
+  /* single blog page */
+  .back{display:inline-block;margin:26px 0 8px;font-size:14px;font-weight:700;color:var(--purple)}
+  .back:hover{text-decoration:underline}
+  .art h1{margin:6px 0 8px;font-family:var(--display);font-weight:900;font-size:clamp(26px,7vw,38px);line-height:1.15;letter-spacing:-.8px}
+  .art .meta{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .body{font-size:clamp(16px,4.2vw,18px);line-height:1.7;color:#1a1a1a}
+  .body p{margin:0 0 20px}
+  .body h2{margin:34px 0 12px;font-family:var(--display);font-weight:800;font-size:clamp(20px,5vw,25px);line-height:1.25;color:var(--blue)}
+  .body ul{margin:0 0 22px;padding-left:22px}
+  .body li{margin-bottom:10px}
+  .body .stat{margin:6px 0 22px;padding:14px 18px;background:var(--lilac);border-left:5px solid var(--purple);border-radius:0 12px 12px 0}
+  .body .stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,7vw,32px);color:var(--purple);line-height:1.1;margin-bottom:4px}
+  .body .stat span{display:block;font-size:15.5px;line-height:1.55;color:#333}
+  .body .note{margin:6px 0 22px;padding:14px 18px;background:var(--lilac);border-left:5px solid var(--purple);border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.6;color:#333}
+  .body .divider{border:0;border-top:2px dashed #cfcfd6;margin:30px 0}
+  .body .src{font-size:13px;color:#777;line-height:1.5}
+  .ending{margin:34px 0 0;background:#2b2b2b;color:#fff;border-radius:16px;padding:22px}
+  .ending .q{background:#fff;border-radius:14px;padding:14px 20px 20px;text-align:center}
+  .ending .q i{display:block;font-style:normal;font-family:Georgia,serif;font-size:36px;line-height:1;color:#000}
+  .ending .q p{margin:6px 0 0;font-weight:700;font-size:clamp(17px,4.6vw,20px);line-height:1.45;color:var(--blue)}
+  .ending p.t{margin:18px 0 0}
+
+  footer{margin-top:50px;border-top:1px solid var(--line);padding:34px 20px 40px;text-align:center;font-size:13px;color:var(--muted)}
+  .subbox{max-width:520px;margin:0 auto 26px;background:var(--lilac);border:1.5px solid var(--purple);border-radius:18px;padding:24px clamp(16px,5vw,28px)}
+  .subbox h3{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:21px;color:var(--ink)}
+  .subbox p{margin:0 0 16px;font-size:14.5px;color:#444}
+  .subbox form{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+  .subbox input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:11px 18px;background:#fff;color:var(--ink)}
+  .subbox input[type=email]:focus{outline:3px solid #d9c9ff;border-color:var(--purple)}
+  .subbox .btn{border:0;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:11px 24px}
+  .thanks{margin-top:14px;background:#fff;border-left:5px solid var(--purple);border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;color:#333;text-align:left}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="col">
+  <a class="logo" href="#/">The Margins</a>
+  <div class="tabs"><a class="on" href="#/">Divyanshi</a><a class="btn" href="#" id="navSub">Subscribe</a></div>
+</div></nav>
+
+<!-- HOME: profile + all blogs -->
+<main class="col" id="home">
+  <section class="profile">
+    <img class="avatar" src="header-photo.jpg" alt="Divyanshi">
+    <h1>Divyanshi</h1>
+    <p class="bio">I write The Margins, a weekly newsletter on the things people talk about less: the ideas, talks and angles left behind while everyone argues about the headline. Gen Z, work, consumer behaviour and young founders, in plain chit-chat.</p>
+    <div class="social"><a data-link="linkedin">LinkedIn</a><a data-link="instagram">Instagram</a><a data-link="x">X</a></div>
+  </section>
+  <hr class="rule">
+  <section id="list"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<!-- SINGLE BLOG PAGE (filled by the script when someone clicks a blog) -->
+<main class="col" id="blog" hidden>
+  <a class="back" href="#/">&larr; All issues</a>
+  <article class="art">
+    <h1 id="bTitle"></h1>
+    <div class="meta" id="bMeta"></div>
+    <div class="body" id="bBody"></div>
+    <div class="ending" id="bEnd">
+      <div class="q"><i>&#10077;</i><p>Hit reply and be honest: have you ever been called &ldquo;typical Gen Z&rdquo; at work, and did you clap back or just give the stare?</p></div>
+      <p class="t">I want to read every reply email.</p>
+      <p class="t"><b>Until next week,<br>Divyanshi</b></p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="subbox" id="subscribeForm">
+    <h3>Get The Margins every week</h3>
+    <p>One short, casual issue in your inbox. No spam.</p>
+    <form id="sibf" method="POST" action="https://6ee503dd.sibforms.com/serve/MUIFAP8kY_NH6xpd_M52Oqo-jeDXU0xnRaLwx6FcP-5CovrJa-8UPwqtCka0dIRh4qShiHfVq1uTPB8rCAUEJLuF1ZRH9SxVivzBmWgsUXsE6o6euYnhZ4lUHpN3VmZ2Bb-ga8ntWK0eC2LkdvnxIphv3nRnIk-76T-1EtxvtvLCeCcsgEslGYIsSJx7FexTbSC2_LHW4Rjd_XlRFQ==" target="_blank">
+      <input type="email" name="EMAIL" placeholder="you@email.com" required aria-label="Your email address" autocomplete="email">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="hidden" name="locale" value="en">
+      <input type="hidden" name="html_type" value="simple">
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+    <div class="thanks" id="thanks" hidden>You&rsquo;re almost in! A new tab opened. Check your inbox and tap the confirm button.</div>
+  </div>
+  &copy; The Margins &middot; Written by Divyanshi
+</footer>
+
+<!-- ============ BLOG TEXT: one <template> per blog. The id must match "tpl" in POSTS below ============ -->
+<template id="gen-z-at-work">
+<p>Hey folks, Divyanshi here.</p>
+
+    <p>Welcome back to <b>The Margins, a weekly newsletter</b> from me, where we break down the ideas, trends and conversations people skip over while everyone’s busy shouting about the headline version.</p>
+
+    <p>Today’s topic is practically a meme at this point: <b>Gen Z at work.</b></p>
+
+    <p>Let’s start with the <em class="q">“Gen Z stare.”</em> Remember when it went viral? Managers complained that young employees just <i>look</i> at them blankly in meetings, skip the small talk, and don’t “perform” enthusiasm. The internet had a field day.</p>
+
+    <p>And here’s the part I find funny: a lot of the loudest mocking comes from <i>other Gen Zers</i>. The 1997 babies roasting the 2005 babies for being “too online” or “too sensitive.” Same generation, different eras. Every generation finds someone younger to be embarrassed by, and we’ve apparently speed-run it.</p>
+
+    <h2>The story we’re told</h2>
+    <p>Gen Z is lazy. Gen Z can’t take feedback. Gen Z quits in six months. Gen Z wants a corner office on day one.</p>
+
+    <h2>What the numbers say</h2>
+    <p>Deloitte’s 2026 Gen Z and Millennial Survey asked more than 22,500 people across 44 countries about work. A few things stood out.</p>
+
+    <div class="stat">
+      <b>48%</b>
+      <span>of Gen Z workers say they feel burned out or exhausted by their jobs. Calling that “lazy” is a stretch.</span>
+    </div>
+
+    <div class="stat">
+      <b>76% vs 6%</b>
+      <span>76% of Gen Zs are interested in leadership eventually, but only 6% make it their main goal. Their top reasons: stress and burnout, and too much responsibility, each cited by 50%. We’re not allergic to leading. We just watched what it did to our bosses.</span>
+    </div>
+
+    <div class="stat">
+      <b>55%</b>
+      <span>of Gen Zs say they’ve delayed major life decisions because of their finances. Most of us aren’t “entitled.” We’re doing rent math.</span>
+    </div>
+
+    <p>Also, many of us started working during or right after a pandemic. First internships on Zoom, no “learn by sitting next to someone” phase, and then we got blamed for not knowing the unwritten rules. That’s a training gap, not a character flaw.</p>
+
+    <p>And the things we’re “demanding” deserve a second look:</p>
+    <ul>
+      <li><b>Pay transparency.</b> Asking what a role pays isn’t rude. It’s math.</li>
+      <li><b>Boundaries.</b> Not answering emails at 11 PM isn’t laziness. Earlier generations wanted that too, they just didn’t feel they could ask.</li>
+      <li><b>Mental health.</b> We talk about burnout instead of wearing it like a badge.</li>
+      <li><b>Values.</b> Many of us would rather skip a company that doesn’t match what we believe in, and we’ll say so out loud.</li>
+    </ul>
+    <p>Funny how every “entitled” ask becomes a standard perk five years later.</p>
+
+    <hr class="divider">
+
+    <h2>The margin note (the part nobody talks about)</h2>
+    <p>While the discourse goes round and round, Gen Z is quietly changing how business works.</p>
+
+    <p><b>Consumer behaviour.</b> We’re not easy to sell to. HUL’s CEO says India has almost 400 million Gen Z consumers, and a Redseer report projects we’ll account for $1.3 trillion in consumption by 2030. But in one Indian survey, nearly 8 in 10 of us said we’d switch brands if something better came along. Another found quality (51%) and price (49%) drive our purchases far more than reviews or trends, and 74% said good customer experience builds trust. On fashion platforms, our average spend per purchase is roughly half that of millennials. That’s less “reckless spender” and more “I compared three tabs first.” Brands that earn trust win. Brands that just shout lose.</p>
+
+    <div class="stat">
+      <b>104%</b>
+      <span>jump in Indian LinkedIn members adding “Founder” to their profiles in a year, with Gen Z leading it. 75% of Gen Z entrepreneurs in India run multiple income streams (vs 62% of Gen X), and about 85% of Gen Z founders say AI and digital tools matter to their business.</span>
+    </div>
+
+    <p><b>Startups and young entrepreneurship.</b> We’re not waiting for permission. Side hustles, one-person brands, newsletters like this one. A LinkedIn report found that 70% of Gen Z plan to start a business or a side hustle. The corporate ladder isn’t the only path anymore, and a lot of us figured that out early.</p>
+
+    <p><b>The Zepto story, the honest version.</b> Childhood friends Aadit Palicha and Kaivalya Vohra dropped out of Stanford and started Zepto in 2021. It became a unicorn in August 2024 and raised $450 million at a $7 billion valuation in October 2025. Daily orders went from 500,000 to 1.7 million in five quarters, and it handled around 210 million orders in the quarter ended March 2026. Insane growth.</p>
+
+    <div class="note"><b>The bit most posts skip:</b> in mid-2026, Zepto pushed back its IPO and was set to raise money at around $4.5 billion, down from that $7 billion peak. Seed funding in India also fell nearly 30% in 2025. Building something big isn’t a fairy tale, and it isn’t a straight line. The point isn’t that young founders always win. It’s that we’re trying, in numbers the stereotype can’t explain.</div>
+
+    <p><b>Social and political voice.</b> We show up. Climate, equality, mental health, labour rights, whatever the cause, we tend to say it publicly and push companies to say it too. Is it always perfect? No. But it’s a lot more engaged than “glued to their phones.”</p>
+
+    <h2>So, is Gen Z “less capable” at work?</h2>
+    <p>I think we’re just <i>differently</i> wired. We’re fast with tools (74% of Gen Zs globally use AI in their day-to-day work), comfortable with change, allergic to pointless hierarchy, and a little too honest for some people’s comfort. Both sides have something to learn: we could use more patience and people skills, and workplaces could use less “that’s how it’s always been done.”</p>
+
+    <p>The best teams I see aren’t Gen Z versus everyone else. They’re the ones where people swap notes.</p>
+
+    <p class="src">Sources: Deloitte Global 2026 Gen Z and Millennial Survey; LinkedIn India (May 2026); Redseer; Business Today–PRICE Gen Z survey (Jan 2026); Rukam Capital–YouGov study; Business Standard, YourStory and TechCrunch (Zepto). These are survey figures, so they show what people say, not what everyone does.</p>
+</template>
+
+<script>
+  /* ===== 1) YOUR SOCIAL LINKS (a button with an empty link is hidden) ===== */
+  const LINKS = { linkedin: "", instagram: "", x: "" };
+
+  /* ===== 2) YOUR BLOGS (newest first or any order, they are sorted by date) =====
+     To add a blog: add a <template id="your-id"> ... </template> with its text above,
+     then add one entry here. slug = the web address bit, tpl = that template id. */
+  const POSTS = [
+    { slug: "gen-z-at-work", tpl: "gen-z-at-work", date: "2026-12-05", read: 5,
+      title: "Gen Z \u201ccan\u2019t work\u201d? Okay, but who\u2019s building the new office?",
+      excerpt: "The most mocked generation at work is quietly rewriting the rules. Burnout, leadership, Zepto and the numbers nobody mentions." }
+  ];
+
+  const PAGE = 10; let shown = PAGE;
+  const $ = id => document.getElementById(id);
+  const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const posts = POSTS.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const SITE = "Divyanshi \u00b7 The Margins";
+
+  document.querySelectorAll("[data-link]").forEach(el => {
+    const url = LINKS[el.dataset.link];
+    if (!url) { el.hidden = true; return; }
+    el.href = url; el.target = "_blank"; el.rel = "noopener";
+  });
+
+  function renderList() {
+    if (!posts.length) { $("list").innerHTML = '<div class="empty">First issue coming soon.</div>'; $("more").innerHTML = ""; return; }
+    $("list").innerHTML = posts.slice(0, shown).map(p =>
+      `<a class="post" href="#/${p.slug}"><h2>${p.title}</h2><div class="meta">${fmt(p.date)} \u2022 ${p.read} min read</div><p>${p.excerpt}</p></a>`).join("");
+    $("more").innerHTML = posts.length > shown ? '<button id="lm">Load more</button>' : "";
+    if ($("lm")) $("lm").onclick = () => { shown += PAGE; renderList(); };
+  }
+
+  function route() {
+    const m = location.hash.match(/^#\/(.+)$/);
+    const p = m && posts.find(x => x.slug === decodeURIComponent(m[1]));
+    if (p) {
+      $("bTitle").textContent = p.title;
+      $("bMeta").textContent = fmt(p.date) + " \u2022 " + p.read + " min read";
+      $("bBody").innerHTML = $(p.tpl).innerHTML;
+      $("home").hidden = true; $("blog").hidden = false;
+      document.title = p.title + " \u00b7 The Margins";
+    } else {
+      $("blog").hidden = true; $("home").hidden = false;
+      document.title = SITE;
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* Subscribe button in the top bar: scroll to the sign-up box and focus the email field */
+  $("navSub").addEventListener("click", e => {
+    e.preventDefault();
+    $("subscribeForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => document.querySelector("#sibf input[type=email]").focus({ preventScroll: true }), 450);
+  });
+  /* After sending, Brevo opens in a new tab; show a friendly note here and clear the field */
+  $("sibf").addEventListener("submit", () => setTimeout(() => { $("thanks").hidden = false; $("sibf").reset(); }, 300));
+
+  window.addEventListener("hashchange", route);
+  renderList(); route();
+</script>
+</body>
+</html>
